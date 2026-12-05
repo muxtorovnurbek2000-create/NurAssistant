@@ -1,4 +1,4 @@
-package uz.nur.assistant
+﻿package uz.nur.assistant
 
 import android.content.BroadcastReceiver
 import android.content.Context
