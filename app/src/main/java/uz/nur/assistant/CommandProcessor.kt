@@ -12,17 +12,12 @@ import android.provider.AlarmClock
 import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.provider.Settings
-import org.json.JSONArray
-import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 class CommandProcessor(
     private val context: Context,
     private val speak: (String) -> Unit
 ) {
     private var pendingAction: (() -> Unit)? = null
-    private val geminiApiKey = ""
 
     fun process(rawText: String) {
         val text = rawText.lowercase().trim()
@@ -84,7 +79,6 @@ class CommandProcessor(
                 val intent = Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
                 context.startActivity(intent)
             }
-
             text.contains("telegram") -> openApp("org.telegram.messenger", "Telegram")
             text.contains("youtube") -> openApp("com.google.android.youtube", "YouTube")
             text.contains("chrome") || text.contains("brauzer") -> openApp("com.android.chrome", "Chrome")
@@ -133,10 +127,7 @@ class CommandProcessor(
             text.contains("isming nima") || text.contains("kimsan") -> speak("Mening ismim NUR. Men sizning shaxsiy ovozli yordamchingizman.")
             text.contains("qalaysan") || text.contains("yaxshimisan") -> speak("Rahmat, men doim xizmatingizga tayyorman! O‘zingiz yaxshimisiz?")
 
-            else -> {
-                if (isInternetAvailable()) askOnlineAI(rawText)
-                else speak("Hozir internet yo‘q. Men faqat telefon buyruqlarini bajara olaman.")
-            }
+            else -> speak("Tushunarli. Hozircha men telefon funksiyalarini boshqara olaman.")
         }
     }
 
@@ -189,18 +180,5 @@ class CommandProcessor(
         } catch (e: SecurityException) {
             speak("Kontaktlarga kirish ruxsati berilmagan.")
         }
-    }
-
-    private fun isInternetAvailable(): Boolean {
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val network = cm.activeNetwork ?: return false
-                val response = conn.inputStream.bufferedReader().readText()
-                val reply = JSONObject(response).getJSONArray("candidates").getJSONObject(0)
-                    .getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text")
-                speak(reply.replace("*", ""))
-            } catch (e: Exception) {
-                speak("Internetdan javob olishda xatolik yuz berdi.")
-            }
-        }.start()
     }
 }
