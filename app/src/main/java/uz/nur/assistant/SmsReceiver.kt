@@ -1,11 +1,11 @@
-﻿package uz.nur.assistant
+package uz.nur.assistant
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 
-class SmsReceiver : BroadcastReceiver() {
+class SmaReceiver : BroadcastReceiver() {
     companion object {
         var lastSender: String = ""
         var lastMessage: String = ""
