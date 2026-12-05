@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 
-class SmaReceiver : BroadcastReceiver() {
+class SmsReceiver : BroadcastReceiver() {
     companion object {
         var lastSender: String = ""
         var lastMessage: String = ""
