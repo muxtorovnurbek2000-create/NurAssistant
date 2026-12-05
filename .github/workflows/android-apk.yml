@@ -1,0 +1,28 @@
+name: Build NUR APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodlarni yuklab olish
+        uses: actions/checkout@v4
+      - name: Java 17 o'rnatish
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Gradle Wrapper yaratish va APK yig'ish
+        run: |
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Tayyor APK faylni saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: NUR-Assistant-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
